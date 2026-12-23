@@ -3,6 +3,8 @@ import express from "express";
 import dotenv from "dotenv";
 import proxy from "express-http-proxy";
 import cors from "cors";
+import protect from "./middleware/auth.middleware.js";
+import { getCurrentUser } from "./controller/user.controller.js";
 dotenv.config();
 
 
@@ -16,6 +18,7 @@ app.use(cors(
         credentials: true,
     }
 ));
+app.use("/api/me", protect,getCurrentUser)
 app.use("/auth",proxy(process.env.AUTH_SERVICE_URL))
 app.get("/", (req, res) => {
     res.send("Gateway server is running");

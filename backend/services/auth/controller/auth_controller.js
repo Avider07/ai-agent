@@ -39,3 +39,18 @@ export const login = async(req, res) => {
         res.status(500).json({ error: error.message });
     }
 }
+
+export const logout = async(req, res) => {
+    try
+    {
+      const sessionId = req.cookies?.session;
+      if (sessionId) {
+        await redis.del(`session:${sessionId}`);
+      }
+      res.clearCookie("session");
+      return res.status(200).json({ message: "Logged out successfully" });
+    }
+    catch(error){
+      return res.status(500).json({ error: error.message });
+    }
+}
